@@ -1,0 +1,29 @@
+bundle:
+  name: dab_tutorial
+  uuid: b0bf0858-2f94-447e-93f0-666db1c7d293
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: dbc-d71361c0-3aaa.cloud.databricks.com
+    presets:
+      name_prefix: ${workspace.current_user.short_name}
+      source_linked_deployment: false
+
+  prod:
+    mode: production
+    workspace:
+      host: http://127.0.0.1:7073
+      root_path: /Workspace/Users/mksingh@computomic.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: workspace
+      schema: prod
+    permissions:
+      - user_name: mksingh@computomic.com
+        level: CAN_MANAGE
